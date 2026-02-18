@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Elite Document Suite | Muhammad Hussain Shakir</title>
+    <meta name="description" content="Professional Image to PDF and PDF to Image converter by Muhammad Hussain Shakir. Fast, secure, and private document tools.">
+    <meta name="author" content="Muhammad Hussain Shakir">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --primary: #003366; --accent: #ff9900; --bg: #f4f7f6; --text: #333; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg); margin: 0; padding: 0; color: var(--text); scroll-behavior: smooth; }
+        .container { max-width: 1100px; margin: 40px auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 15px 50px rgba(0,0,0,0.1); }
+        .header { text-align: center; border-bottom: 3px solid var(--primary); padding-bottom: 20px; margin-bottom: 40px; }
+        .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .tool-card { border: 2px solid #eee; padding: 25px; border-radius: 15px; text-align: center; cursor: pointer; transition: 0.3s ease; background: #fff; }
+        .tool-card:hover { border-color: var(--accent); transform: translateY(-8px); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .tool-card h3 { margin: 10px 0; color: var(--primary); }
+        #upload-area { margin-top: 40px; display: none; border: 3px dashed var(--primary); padding: 50px; text-align: center; border-radius: 15px; background: #f9fbff; animation: fadeIn 0.5s; }
+        #upload-area.active { display: block; }
+        .btn { background: var(--primary); color: white; padding: 15px 35px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 16px; margin: 10px; transition: 0.3s; }
+        .btn:hover { background: var(--accent); color: #003366; }
+        .status { margin-top: 20px; font-weight: bold; color: var(--primary); min-height: 24px; }
+        
+        /* Sections */
+        .info-section { margin-top: 60px; padding: 40px; background: #003366; color: white; border-radius: 20px; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .info-section h2 { color: var(--accent); border-bottom: 2px solid var(--accent); display: inline-block; margin-bottom: 20px; }
+        .step-box { background: rgba(255,255,255,0.1); padding: 15px; border-left: 4px solid var(--accent); border-radius: 5px; margin-bottom: 15px; }
+        
+        .footer { text-align: center; padding: 30px; margin-top: 40px; border-top: 1px solid #ddd; color: #666; }
+        .signature { font-weight: bold; color: var(--primary); font-size: 1.2rem; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1 style="color: var(--primary); margin:0; font-size: 2.5rem;">Elite Document Converter</h1>
+        <p>Advanced Tools Developed by <strong>Muhammad Hussain Shakir</strong></p>
+    </div>
+
+    <div class="tool-grid">
+        <div class="tool-card" onclick="setMode('img2pdf')">
+            <h3>🖼️ Image to PDF</h3>
+            <p>Convert JPG/PNG to PDF with Auto-Fit technology.</p>
+        </div>
+        <div class="tool-card" onclick="setMode('multi2pdf')">
+            <h3>📚 Multi-Image to PDF</h3>
+            <p>Combine several images into one single PDF file.</p>
+        </div>
+        <div class="tool-card" onclick="setMode('pdf2img')">
+            <h3>📄 PDF to Image</h3>
+            <p>Extract all PDF pages as high-resolution PNG images.</p>
+        </div>
+    </div>
+
+    <div id="upload-area">
+        <h2 id="mode-title" style="color: var(--primary);">Upload Area</h2>
+        <input type="file" id="file-input">
+        <br>
+        <button class="btn" id="action-btn" onclick="processFiles()">Generate Document</button>
+        <div class="status" id="status"></div>
+    </div>
+
+    <div class="info-section">
+        <div class="info-grid">
+            <div>
+                <h2>How It Works</h2>
+                <div class="step-box">
+                    <strong>1. Select Tool:</strong> Choose between Image-to-PDF or PDF-to-Image extraction.
+                </div>
+                <div class="step-box">
+                    <strong>2. Secure Upload:</strong> Pick your files. They are processed 100% locally in your browser.
+                </div>
+                <div class="step-box">
+                    <strong>3. Scan-to-Fit Logic:</strong> Our algorithm ensures that 100% of the image borders and text are preserved without any clipping.
+                </div>
+                <div class="step-box">
+                    <strong>4. Instant Download:</strong> Hit the button and receive your professional file in seconds.
+                </div>
+            </div>
+
+            <div>
+                <h2>About the Developer</h2>
+                <p><strong>Muhammad Hussain Shakir</strong> is a results-driven developer dedicated to creating high-performance web applications.</p>
+                <p>The <strong>Elite Document Suite</strong> was engineered by Hussain to solve common formatting issues in document conversion. By utilizing client-side processing, this tool ensures that your sensitive data never touches a server, providing the ultimate level of security and privacy for professional use.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Elite Admin Systems. All Rights Reserved.</p>
+        <p class="signature">Created By Muhammad Hussain Shakir</p>
+    </div>
+</div>
+
+<script>
+    let currentMode = '';
+    const { jsPDF } = window.jspdf;
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    function setMode(mode) {
+        currentMode = mode;
+        const uploadArea = document.getElementById('upload-area');
+        const input = document.getElementById('file-input');
+        const btn = document.getElementById('action-btn');
+        input.value = "";
+        uploadArea.classList.add('active');
+        document.getElementById('status').innerText = "";
+
+        if (mode === 'img2pdf') {
+            document.getElementById('mode-title').innerText = "Image to PDF";
+            btn.innerText = "Convert to PDF";
+            input.accept = "image/*";
+            input.multiple = false;
+        } else if (mode === 'multi2pdf') {
+            document.getElementById('mode-title').innerText = "Merge Images to PDF";
+            btn.innerText = "Create Multi-Page PDF";
+            input.accept = "image/*";
+            input.multiple = true;
+        } else if (mode === 'pdf2img') {
+            document.getElementById('mode-title').innerText = "PDF to Image";
+            btn.innerText = "Extract All Pages";
+            input.accept = ".pdf";
+            input.multiple = false;
+        }
+        uploadArea.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function processFiles() {
+        const input = document.getElementById('file-input');
+        const status = document.getElementById('status');
+        if (input.files.length === 0) {
+            status.innerHTML = "❌ Select a file first!";
+            return;
+        }
+        if (currentMode === 'pdf2img') await convertPdfToImg(input.files[0]);
+        else await convertImgToPdf(input.files);
+    }
+
+    async function convertImgToPdf(files) {
+        const status = document.getElementById('status');
+        status.innerText = "⚡ Scan-to-Fit processing active...";
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+
+        for (let i = 0; i < files.length; i++) {
+            const imgData = await readFileAsDataURL(files[i]);
+            const img = new Image();
+            img.src = imgData;
+            await new Promise((resolve) => {
+                img.onload = () => {
+                    const margin = 5;
+                    const maxWidth = pageWidth - (margin * 2);
+                    const maxHeight = pageHeight - (margin * 2);
+                    let ratio = Math.min(maxWidth / img.width, maxHeight / img.height);
+                    let fWidth = img.width * ratio;
+                    let fHeight = img.height * ratio;
+                    let x = (pageWidth - fWidth) / 2;
+                    let y = (pageHeight - fHeight) / 2;
+                    if (i > 0) pdf.addPage();
+                    pdf.addImage(imgData, 'JPEG', x, y, fWidth, fHeight, undefined, 'FAST');
+                    resolve();
+                };
+            });
+        }
+        pdf.save(`Elite_Hussain_Shakir_${Date.now()}.pdf`);
+        status.innerHTML = "✅ Success! File generated.";
+    }
+
+    async function convertPdfToImg(file) {
+        const status = document.getElementById('status');
+        status.innerText = "⚡ Extracting high-res images...";
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
+        for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const viewport = page.getViewport({ scale: 2.0 });
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            canvas.height = viewport.height;
+            canvas.width = viewport.width;
+            await page.render({ canvasContext: context, viewport: viewport }).promise;
+            const link = document.createElement('a');
+            link.download = `Elite_Page_${i}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        status.innerHTML = "✅ Success! Pages extracted.";
+    }
+
+    function readFileAsDataURL(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
+</script>
+</body>
+</html>
